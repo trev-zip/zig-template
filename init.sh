@@ -584,6 +584,9 @@ commit_new_repository() {
   for url in "${push_urls[@]}"; do
     "${new_git[@]}" remote set-url --add --push origin "$url"
   done
+  # treefmt lists files from the template repository's index, and warns about
+  # the ones the initializer removed unless the removals are staged
+  git add --update
   nix fmt
 
   "${new_git[@]}" add -A
