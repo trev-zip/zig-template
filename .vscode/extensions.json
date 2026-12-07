@@ -1,5 +1,6 @@
 {
   "recommendations": [
+    "mkhl.direnv",
     "ziglang.vscode-zig",
     "jnoortheen.nix-ide",
     "oxc.oxc-vscode",
