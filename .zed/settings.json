@@ -6,6 +6,7 @@
   "file_types": {
     "Shell Script": [".envrc*"]
   },
+  "read_only_files": ["flake.lock", "..."],
   "lsp": {
     "nixd": {
       "settings": {
