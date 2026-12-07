@@ -85,7 +85,7 @@
           default = pkgs.stdenv.mkDerivation (
             final: with pkgs.lib; {
               pname = "zig-template";
-              version = "0.12.0";
+              version = "0.13.0";
 
               src = fileset.toSource {
                 root = ./.;
