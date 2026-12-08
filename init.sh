@@ -571,6 +571,27 @@ configure_agents() {
   fi
 }
 
+# pi reviews pull requests on Forgejo: CODEOWNERS requests its review, and the
+# review workflow runs it. It needs the PI_TOKEN, PI_ACTION_BASE_URL and
+# PI_ACTION_API_KEY secrets.
+configure_review() {
+  local reply model default_model=claude-haiku-5-5
+  if [[ ! -d .forgejo ]]; then
+    return
+  fi
+  read -r -p 'Review pull requests with pi on Forgejo? [Y/n] ' reply || reply=
+  if [[ $reply =~ ^[Nn]([Oo])?$ ]]; then
+    rm -rf .forgejo/workflows/review.yaml .forgejo/CODEOWNERS .forgejo/prompts
+    return
+  fi
+  read -r -p "Which model should pi review with? ($default_model) " model || model=
+  model=${model:-$default_model}
+  if [[ ! $model =~ ^[A-Za-z0-9][A-Za-z0-9._:/@+-]*$ ]]; then
+    die 'Model can only contain letters, digits, and . _ : / @ + -'
+  fi
+  replace_literal "model: $default_model" "model: $model" .forgejo/workflows/review.yaml
+}
+
 # Formats the project and commits it as the new repository's root commit.
 commit_new_repository() {
   local url file existing_tracked=()
@@ -657,6 +678,7 @@ main() {
   configure_providers
   configure_editors
   configure_agents
+  configure_review
   commit_new_repository
   activate_new_repository
 
